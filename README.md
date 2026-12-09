@@ -22,15 +22,19 @@ cmake --build build -j2
 
 The binaries will be in `build/bin/`.
 
-## GUI dashboard
+## GUI wallet client
 
-After building, start the local dashboard with:
+Start the node in online mode, start wallet RPC, then start the LAN-accessible client:
 
 ```sh
-node gui/server.js
+build/bin/tailscoind --data-dir .tailscoin-data --rpc-bind-ip 127.0.0.1 --p2p-bind-ip 0.0.0.0 --p2p-bind-port 19880
+build/bin/tailscoin-wallet-rpc --wallet-dir .tailscoin-wallets --daemon-address http://127.0.0.1:19881 --rpc-bind-ip 127.0.0.1 --rpc-bind-port 19883 --disable-rpc-login
+TAILSCOIN_GUI_TOKEN='choose-a-long-random-token' node gui/server.js
 ```
 
-Open <http://127.0.0.1:19890>. It reads node status from the local daemon RPC and binds only to localhost by default.
+Open `http://<raspberry-pi-ip>:19890/?token=choose-a-long-random-token`. The client supports node status, wallet creation/opening, balance, address display, refresh, and transfers. The GUI binds to `0.0.0.0` by default; wallet and daemon RPC remain on localhost.
+
+For peer-to-peer operation, forward TCP port `19880` to the Pi and give trusted peers your public address. A single running node is not yet a decentralized network; other independently operated Tailscoin nodes must exist and share the same consensus/network settings.
 
 ## Safe local smoke test
 
