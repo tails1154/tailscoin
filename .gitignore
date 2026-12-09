@@ -4,6 +4,8 @@
 /build-tailscoin-*/
 /tags
 log/
+
+# vim swap files
 *.swp
 *.swo
 TAGS
@@ -18,8 +20,16 @@ cscope.files
 cscope.out
 cscope.in.out
 cscope.po.out
+
 version/
+ClangBuildAnalyzerSession.txt
+
+# guix
 /guix
+
+# Created by https://www.gitignore.io
+
+### C++ ###
 *.slo
 *.lo
 *.o
@@ -37,23 +47,37 @@ version/
 *.exe
 *.out
 *.app
+
+### CMake ###
 CMakeCache.txt
 CMakeFiles
 cmake_install.cmake
 install_manifest.txt
 cmake-build-debug/
 compile_commands.json
+
+### Linux ###
 *~
 .directory
+
+### VSCode ###
 .vscode/
+
+### Eclipse ###
+*.pydevproject
 .metadata
 .gradle
 bin/
 tmp/
 *.tmp
 *.bak
+*.swp
+*~.nib
+local.properties
 .settings/
 .loadpath
+
+# External tool builders
 .externalToolBuilders/
 *.launch
 .cproject
@@ -63,7 +87,9 @@ nbproject
 .texlipse
 .idea/
 .cache/
+
 /testnet
+
 __pycache__/
 *.pyc
 *.log

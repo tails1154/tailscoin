@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailscoin GUI</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#f2b84b; --good:#3fb950; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(circle at 20% 0%,#242015 0,#0d1117 45%); color:var(--text); font:16px system-ui,sans-serif; }
+    main { width:min(960px,calc(100% - 32px)); margin:0 auto; padding:48px 0; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:32px; }
+    .brand { display:flex; align-items:center; gap:14px; } .mark { font-size:38px; } h1 { margin:0; font-size:30px; } .sub { color:var(--muted); margin-top:4px; }
+    button { border:1px solid #6d5425; border-radius:8px; padding:10px 15px; background:#2d2513; color:var(--accent); cursor:pointer; font-weight:700; } button:hover { background:#493a1c; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; } .card { background:rgba(22,27,34,.94); border:1px solid var(--line); border-radius:12px; padding:20px; } .label { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; } .value { margin-top:10px; font-size:25px; font-weight:700; overflow-wrap:anywhere; }
+    .status { display:inline-flex; align-items:center; gap:8px; } .dot { width:10px; height:10px; border-radius:50%; background:#f85149; } .online .dot { background:var(--good); }
+    .note { margin-top:22px; padding:16px; color:var(--muted); border-left:3px solid var(--accent); background:#161b22; } code { color:var(--accent); } footer { margin-top:34px; color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><div class="mark">🐾</div><div><h1>Tailscoin</h1><div class="sub">Local node dashboard</div></div></div>
+      <button id="refresh">Refresh</button>
+    </header>
+    <section class="grid">
+      <div class="card"><div class="label">Node</div><div id="node" class="value status"><span class="dot"></span><span>Checking…</span></div></div>
+      <div class="card"><div class="label">Blockchain height</div><div id="height" class="value">—</div></div>
+      <div class="card"><div class="label">Network height</div><div id="netheight" class="value">—</div></div>
+      <div class="card"><div class="label">Peers</div><div id="peers" class="value">—</div></div>
+    </section>
+    <section class="card" style="margin-top:14px">
+      <div class="label">Wallet</div>
+      <div id="walletState" class="value">Not connected</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <button id="create">Create wallet</button><button id="open">Open wallet</button><button id="refreshWallet">Refresh wallet</button>
+      </div>
+      <div id="walletDetails" style="margin-top:18px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere"></div>
+      <div style="display:grid;gap:10px;margin-top:16px;max-width:620px">
+        <input id="recipient" placeholder="Recipient address" style="padding:11px;border-radius:8px;border:1px solid var(--line);background:#0d1117;color:var(--text)">
+        <input id="amount" placeholder="Amount (TAILS)" inputmode="decimal" style="padding:11px;border-radius:8px;border:1px solid var(--line);background:#0d1117;color:var(--text)">
+        <button id="send">Send TAILS</button>
+      </div>
+    </section>
+    <div class="note">The GUI binds to <code>0.0.0.0</code> for LAN access and requires the printed GUI token for API calls. Keep the token private. The daemon and wallet RPC stay on localhost.</div>
+    <footer id="updated">Not connected</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
