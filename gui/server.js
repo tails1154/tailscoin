@@ -48,24 +48,26 @@ function authorized(request) {
 }
 
 const server = http.createServer(async (request, response) => {
+  const requestUrl = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
+  const pathname = requestUrl.pathname;
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'");
 
-  if (request.url === '/' || request.url === '/index.html') {
+  if (pathname === '/' || pathname === '/index.html') {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return response.end(index);
   }
-  if (request.url === '/app.js') {
+  if (pathname === '/app.js') {
     response.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
     return response.end(app);
   }
 
-  if (request.url.startsWith('/api/') && !authorized(request)) {
+  if (pathname.startsWith('/api/') && !authorized(request)) {
     response.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
     return response.end(JSON.stringify({ error: 'GUI token required' }));
   }
 
-  if (request.url === '/api/status') {
+  if (pathname === '/api/status') {
     try {
       const info = await rpc(`${DAEMON_URL}/json_rpc`, 'get_info');
       response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -76,7 +78,7 @@ const server = http.createServer(async (request, response) => {
     }
   }
 
-  if (request.url === '/api/wallet' && request.method === 'POST') {
+  if (pathname === '/api/wallet' && request.method === 'POST') {
     let body = '';
     request.on('data', chunk => body += chunk);
     request.on('end', async () => {
