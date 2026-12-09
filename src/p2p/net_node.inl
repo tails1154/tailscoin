@@ -1044,6 +1044,8 @@ namespace nodetool
     {
       // Tailscoin seed node. Do not inherit Monero seed nodes here.
       full_addrs.insert("104.56.60.214:19880");
+      // LAN fallback for nodes behind routers without NAT hairpinning.
+      full_addrs.insert("10.0.0.18:19880");
     }
     return full_addrs;
   }
